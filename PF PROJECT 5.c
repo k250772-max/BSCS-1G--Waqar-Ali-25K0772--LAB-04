@@ -1,0 +1,67 @@
+#include<stdio.h>
+int main(){
+	int n, size, crust;
+    char extra;
+    float total = 0.0;
+    float cheese;
+   printf("Which size would you like?\n1. Small, 2. Medium, 3. Large.\n");
+    scanf("%d", &size);
+    printf("How many pizzas? (1, 2, or 3):\n ");
+    scanf("%d", &n);
+    printf("Choose crust (1=Regular $0, 2=Thin $1 per pizza, 3=Stuffed $2 per pizza):\n ");
+    scanf("%d", &crust);
+    if(size==1){
+    	if(n==1){
+    	    total=8;
+		}
+		else if(n==2){
+			total=15;
+		}
+		else if(n==3){
+			total=21;
+		}
+	}
+	if(size==2){
+    	if(n==1){
+    		total=10;
+		}
+		else if(n==2){
+			total=20;
+		}
+		else if(n==3){
+			total=30;
+		}
+	}
+	if(size==3){
+    	if(n==1){
+    		total=15;
+		}
+		else if(n==2){
+			total=30;
+		}
+		else if(n==3){
+			total=45;
+		}
+	}
+	if(crust==2){
+	 	total=total+1*n; 
+	 } 
+	 else if (crust==3){
+	 	total=total+2*n;
+	 }
+
+    printf("Do you want extra cheese? (Y/N):\n ");
+    if (scanf(" %c", &extra) != 1) return 0;
+
+    if (extra == 'Y') {
+        float cheese = 1.5 * n; 
+        total += cheese;
+        printf("Added extra cheese: $%f\n", cheese);
+        printf("Total now = $%f\n", total);
+    }
+    else {
+    	printf("Total now=$%f\n", total);
+	}
+    
+    return 0;
+}
